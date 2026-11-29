@@ -1,76 +1,100 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Egy járat kártyája a listában (Évi korábbi kártyája, ConstraintLayout-ra átírva) -->
 <androidx.cardview.widget.CardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="10dp"
+    android:layout_marginBottom="6dp"
     app:cardCornerRadius="10dp"
     app:cardElevation="3dp"
-    app:cardUseCompatPadding="true">
+    app:cardUseCompatPadding="true"
+    >
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
         android:padding="12dp">
+
+        <ImageView
+            android:id="@+id/routeBusImageView"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:contentDescription="Busz"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/routeNameTextView"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:drawableStart="@android:drawable/ic_menu_directions"
-            android:drawablePadding="8dp"
+            android:layout_marginStart="12dp"
             android:text="Kecskemét → Üzem"
-            android:textColor="#133F73"
+            android:textColor="@color/dark_blue"
             android:textSize="16sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/routeBusImageView"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/routeTimeTextView"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="32dp"
             android:text="05:20 – 05:50"
-            android:textColor="#555555"
-            android:textSize="13sp" />
+            android:textColor="@color/gray_text"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/routeNameTextView"
+            app:layout_constraintTop_toBottomOf="@id/routeNameTextView" />
 
         <TextView
             android:id="@+id/routeCapacityTextView"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="32dp"
             android:layout_marginTop="4dp"
-            android:text="45 férőhely     32 foglalt"
-            android:textColor="#555555"
-            android:textSize="12sp" />
+            android:text="45 férőhely"
+            android:textColor="@color/gray_text"
+            android:textSize="12sp"
+            app:layout_constraintStart_toStartOf="@id/routeNameTextView"
+            app:layout_constraintTop_toBottomOf="@id/routeTimeTextView" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/routeReservedTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:text="32 foglalt"
+            android:textColor="@color/gray_text"
+            android:textSize="12sp"
+            app:layout_constraintBaseline_toBaselineOf="@id/routeCapacityTextView"
+            app:layout_constraintStart_toEndOf="@id/routeCapacityTextView" />
+
+        <Button
+            android:id="@+id/detailsButton"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:orientation="horizontal">
+            android:layout_marginEnd="4dp"
+            android:text="Részletek"
+            android:textAllCaps="false"
+            app:layout_constraintEnd_toStartOf="@id/reserveButton"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/routeCapacityTextView" />
 
-            <Button
-                android:id="@+id/detailsButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Részletek"
-                android:textAllCaps="false" />
+        <Button
+            android:id="@+id/reserveButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:backgroundTint="@color/blue"
+            android:text="Helyfoglalás"
+            android:textAllCaps="false"
+            app:layout_constraintBaseline_toBaselineOf="@id/detailsButton"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/detailsButton" />
 
-            <Button
-                android:id="@+id/reserveButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
-                android:text="Helyfoglalás"
-                android:textAllCaps="false"
-                android:backgroundTint="#2673C9" />
-
-        </LinearLayout>
-
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.cardview.widget.CardView>
