@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Egy foglalás kártyája a "Saját foglalásaim" listában -->
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="6dp"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardCornerRadius="10dp"
+    app:cardElevation="3dp"
+    app:cardUseCompatPadding="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/reservationDateTextView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="2026. október 14. (szerda)"
+            android:textColor="@color/gray_text"
+            android:textSize="13sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/reservationBusImageView"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginTop="8dp"
+            android:contentDescription="Busz"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/reservationDateTextView" />
+
+        <TextView
+            android:id="@+id/reservationRouteTextView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:text="Kecskemét → Üzem"
+            android:textColor="@color/dark_blue"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/reservationBusImageView"
+            app:layout_constraintTop_toTopOf="@id/reservationBusImageView" />
+
+        <TextView
+            android:id="@+id/reservationTimeTextView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="05:20 – 05:50"
+            android:textColor="@color/dark_blue"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/reservationRouteTextView"
+            app:layout_constraintTop_toBottomOf="@id/reservationRouteTextView" />
+
+        <TextView
+            android:id="@+id/reservationPlateTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Rendszám: ABC-123"
+            android:textColor="@color/gray_text"
+            app:layout_constraintBottom_toBottomOf="@id/cancelReservationButton"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/cancelReservationButton" />
+
+        <Button
+            android:id="@+id/cancelReservationButton"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Mégse"
+            android:textAllCaps="false"
+            android:textColor="@color/red"
+            app:strokeColor="@color/red"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/reservationTimeTextView" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>
