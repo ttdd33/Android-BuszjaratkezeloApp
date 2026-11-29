@@ -4,20 +4,33 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/login_background"
-    tools:context=".ui.loginFragment" >
+    tools:context=".ui.login.LoginFragment">
+
+    <!-- Háttérkép: Glide tölti be a LoginFragment-ben (nagy felbontású kép) -->
+    <ImageView
+        android:id="@+id/loginBackgroundImageView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.constraintlayout.utils.widget.ImageFilterView
         android:id="@+id/busLogoImageFilterView"
         android:layout_width="120dp"
         android:layout_height="120dp"
         android:layout_marginTop="80dp"
-        android:background="#3F51B5"
-        android:src="@drawable/bus_logo"
+        android:background="@color/primary"
+        android:contentDescription="Busz logó"
+        android:padding="16dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:roundPercent="1" />
+        app:roundPercent="1"
+        />
 
     <TextView
         android:id="@+id/vallalatiTextView"
@@ -25,7 +38,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:text="Vállalati"
-        android:textColor="#3F51B5"
+        android:textColor="@color/primary"
         android:textSize="34sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
@@ -37,7 +50,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Buszjáratok"
-        android:textColor="#3F51B5"
+        android:textColor="@color/primary"
         android:textSize="34sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
@@ -46,47 +59,46 @@
 
     <EditText
         android:id="@+id/userPlainText"
-        android:layout_width="278dp"
-        android:layout_height="41dp"
-        android:layout_marginTop="210dp"
-        android:background="#FFFFFF"
+        android:layout_width="280dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="160dp"
+        android:background="@color/white"
         android:elevation="5dp"
-        android:ems="10"
-        android:gravity="center_horizontal|center_vertical"
-        android:hint="Felhasználónév"
+        android:gravity="center"
+        android:hint="Törzsszám / felhasználónév"
+        android:importantForAutofill="no"
         android:inputType="text"
-        android:minHeight="40dp"
         android:singleLine="true"
-        android:textColor="#000000"
-        android:textColorHint="#3F51B5"
+        android:textColor="@color/black"
+        android:textColorHint="@color/primary"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/buszjaratokTextView" />
 
     <EditText
         android:id="@+id/editTextTextPassword"
-        android:layout_width="275dp"
-        android:layout_height="38dp"
+        android:layout_width="280dp"
+        android:layout_height="48dp"
         android:layout_marginTop="8dp"
-        android:background="#FFFFFF"
+        android:background="@color/white"
         android:elevation="5dp"
-        android:ems="10"
-        android:gravity="center_horizontal|center_vertical"
+        android:gravity="center"
         android:hint="Jelszó"
+        android:importantForAutofill="no"
         android:inputType="textPassword"
-        android:minHeight="40dp"
         android:singleLine="true"
-        android:textColorHint="#3F51B5"
+        android:textColor="@color/black"
+        android:textColorHint="@color/primary"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/userPlainText" />
 
     <Button
         android:id="@+id/loginButton"
-        android:layout_width="wrap_content"
+        android:layout_width="280dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:backgroundTint="#3F51B5"
+        android:backgroundTint="@color/primary"
         android:text="Bejelentkezés"
         android:textSize="20sp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -95,14 +107,13 @@
 
     <Button
         android:id="@+id/forgotPasswordButton"
-        android:layout_width="196dp"
-        android:layout_height="46dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:backgroundTint="#803F51B5"
-        android:text="Elfelejtett jelszó"
+        android:text="Elfelejtett jelszó?"
         android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.512"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/loginButton" />
 
