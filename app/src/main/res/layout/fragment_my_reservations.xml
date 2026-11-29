@@ -1,54 +1,103 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Saját foglalásaim -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.myReservationsFragment">
+    android:background="@color/screen_background"
+    android:padding="12dp"
+    tools:context=".ui.reservations.MyReservationsFragment">
 
-    <LinearLayout
-        android:layout_width="409dp"
+    <TextView
+        android:id="@+id/reservationTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Saját foglalásaim"
+        android:textColor="@color/dark_blue"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Fülek: Aktuális/Korábbi -->
+    <Button
+        android:id="@+id/actualReservationButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="4dp"
+        android:text="Aktuális"
+        android:textAllCaps="false"
+        app:layout_constraintEnd_toStartOf="@id/previousReservationButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/reservationTextView" />
+
+    <Button
+        android:id="@+id/previousReservationButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:text="Korábbi"
+        android:textAllCaps="false"
+        app:layout_constraintBaseline_toBaselineOf="@id/actualReservationButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/actualReservationButton" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/reservationsRecyclerView"
+        android:layout_width="0dp"
         android:layout_height="0dp"
-        android:orientation="vertical"
+        android:layout_marginTop="8dp"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.0"
-        tools:layout_editor_absoluteX="1dp">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/actualReservationButton"
+        tools:listitem="@layout/item_reservation" />
 
-        <TextView
-            android:id="@+id/reservationTextView"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="44dp"
-            android:gravity="center"
-            android:text="Saját foglalásaim"
-            android:textColor="#3F51B5"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+    <!-- Üres állapot: buszos kép + szöveg -->
+    <ImageView
+        android:id="@+id/emptyImageView"
+        android:layout_width="160dp"
+        android:layout_height="160dp"
+        android:layout_marginTop="48dp"
+        android:contentDescription="Busz"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/actualReservationButton" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="53dp"
-            android:layout_marginTop="20dp"
-            android:orientation="horizontal">
+    <TextView
+        android:id="@+id/emptyTitleTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Nincsenek aktuális foglalásaid."
+        android:textColor="@color/dark_blue"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/emptyImageView" />
 
-            <Button
-                android:id="@+id/previousReservationButton"
-                android:layout_width="178dp"
-                android:layout_height="52dp"
-                android:layout_marginStart="20dp"
-                android:backgroundTint="#0066CC"
-                android:text="Korábbi" />
+    <TextView
+        android:id="@+id/emptySubtitleTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Foglalj helyet a Kezdőlap menüben!"
+        android:textColor="@color/blue"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/emptyTitleTextView" />
 
-            <Button
-                android:id="@+id/actualReservationButton"
-                android:layout_width="178dp"
-                android:layout_height="52dp"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="10dp"
-                android:backgroundTint="@color/blue"
-                android:text="Aktuális" />
-        </LinearLayout>
-    </LinearLayout>
+    <androidx.constraintlayout.widget.Group
+        android:id="@+id/emptyStateGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:constraint_referenced_ids="emptyImageView,emptyTitleTextView,emptySubtitleTextView"
+        />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
