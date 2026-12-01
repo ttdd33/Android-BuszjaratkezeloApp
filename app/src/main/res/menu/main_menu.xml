@@ -1,27 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-
+<!-- Az Action Bar menüje (a tanári navigationuiapp mintája alapján) -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-
-
-
-
-    <item
-        android:id="@+id/loginFragment"
-        android:title="Bejelentkezés"
-        android:icon="@drawable/home"
-        app:showAsAction="never" />
-
     <item
         android:id="@+id/calendarFragment"
-        android:title="Foglalás"
-        app:showAsAction="never" />
+        android:icon="@drawable/ic_home"
+        android:title="Kezdőlap"
+        app:showAsAction="ifRoom"
+        />
 
     <item
-        android:id="@+id/myReservationFragment"
-        android:title="Korábbi foglalásaim"
-        app:showAsAction="never" />
+        android:id="@+id/myReservationsFragment"
+        android:title="Saját foglalásaim"
+        app:showAsAction="never"
+        />
 
+    <item
+        android:id="@+id/logout"
+        android:title="Kijelentkezés"
+        app:showAsAction="never" />
 
 </menu>
